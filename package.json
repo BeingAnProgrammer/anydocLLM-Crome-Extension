@@ -1,0 +1,25 @@
+{
+  "name": "anydoc-llm-extension",
+  "version": "1.0.0",
+  "description": "Convert documents to Markdown locally in your browser, then attach the Markdown to ChatGPT, Claude, or Gemini. Nothing is uploaded.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --production",
+    "dev": "node scripts/build.mjs",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@firecrawl/anydoc-wasm": "0.1.9",
+    "@firecrawl/pdf-inspector-wasm": "1.14.2"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.287",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "jsdom": "^28.0.0",
+    "typescript": "~5.9.2",
+    "vitest": "^4.0.8"
+  }
+}

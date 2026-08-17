@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AnyDoc LLM</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <div class="popup">
+      <header class="header">
+        <span class="brand-mark" aria-hidden="true">#</span>
+        <span class="brand-name">AnyDoc LLM</span>
+      </header>
+
+      <main>
+        <section id="panel-idle">
+          <h1 id="idle-heading">Document → Markdown</h1>
+          <p id="idle-subheading" class="muted">Convert a document to Markdown, locally in your browser.</p>
+
+          <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Choose a document to convert">
+            <p>Drop a document here</p>
+            <p class="muted">or</p>
+            <button type="button" id="choose-file-btn" class="btn btn-primary">Choose file</button>
+          </div>
+
+          <p id="idle-error" class="error-text" hidden></p>
+        </section>
+
+        <section id="panel-selected" hidden>
+          <div class="file-row">
+            <span class="file-icon" aria-hidden="true">#</span>
+            <div class="file-info">
+              <p id="selected-name" class="file-name"></p>
+              <p id="selected-size" class="muted"></p>
+            </div>
+          </div>
+          <button type="button" id="convert-btn" class="btn btn-primary btn-block">Convert to Markdown</button>
+          <button type="button" id="choose-another-btn" class="btn btn-ghost">Choose a different file</button>
+        </section>
+
+        <section id="panel-converting" hidden>
+          <p id="converting-stage" class="stage-label">Reading document…</p>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </section>
+
+        <section id="panel-completed" hidden>
+          <p class="success-text">✓ Conversion complete</p>
+          <div class="file-row">
+            <span class="file-icon" aria-hidden="true">#</span>
+            <div class="file-info">
+              <p id="result-name" class="file-name"></p>
+              <p id="result-size" class="muted"></p>
+            </div>
+          </div>
+          <button type="button" id="download-btn" class="btn btn-primary btn-block">Download Markdown</button>
+          <button type="button" id="convert-another-btn" class="btn btn-secondary btn-block">Convert another</button>
+        </section>
+
+        <section id="panel-error" hidden>
+          <p class="error-text" id="error-message"></p>
+          <button type="button" id="retry-btn" class="btn btn-primary btn-block">Try again</button>
+          <button type="button" id="error-choose-another-btn" class="btn btn-secondary btn-block">
+            Choose a different file
+          </button>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p class="privacy-text">
+          Converts locally in your browser. AnyDoc LLM does not upload your documents for conversion.
+        </p>
+      </footer>
+
+      <input type="file" id="file-input" hidden />
+    </div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>
